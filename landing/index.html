@@ -1,18 +1,177 @@
-<!doctype html>
-<html lang="ru" class="shrifty dvi-bar-off">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сайт</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Oranienbaum&display=swap">
-<link rel="stylesheet" href="glavnaya.css">
-<style>.shrifty{--f-cormorant-garamond:'Oranienbaum';--f-inter-tight:'Inter Tight';--font-display-src:'Oranienbaum';--font-text-src:'Inter Tight'}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognitive Momentum AI — Focus Without Streak Anxiety</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131822;
+      --border: #232b3a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --ok: #10b981;
+      --warn-bg: #1e1b18;
+      --warn-border: #78350f;
+      --warn-text: #fde68a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 0; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: rgba(16, 185, 129, 0.15); color: var(--ok);
+      border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.75rem;
+      padding: 2px 8px; border-radius: 6px; font-weight: 600;
+    }
+    .nav-actions { display: flex; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      cursor: pointer; border: none; transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--muted); }
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 20px; }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 0 auto 32px; }
+    .hero-cta { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin: 40px 0; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #ffffff; }
+    .card p { font-size: 0.95rem; color: var(--muted); }
+    .waitlist-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 36px 28px; margin: 48px 0; text-align: center;
+    }
+    .waitlist-box h2 { font-size: 1.6rem; margin-bottom: 10px; }
+    .waitlist-box p { color: var(--muted); margin-bottom: 22px; }
+    .form-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; max-width: 520px; margin: 0 auto; }
+    input[type="email"], input[type="text"] {
+      flex: 1; min-width: 220px; padding: 12px 14px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem;
+    }
+    #status-msg { margin-top: 14px; font-size: 0.9rem; color: var(--ok); display: none; }
+    .disclaimer {
+      background: var(--warn-bg); border: 1px solid var(--warn-border);
+      color: var(--warn-text); border-radius: 10px; padding: 16px 20px;
+      font-size: 0.85rem; margin: 32px 0;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 48px;
+      color: var(--muted); font-size: 0.85rem; display: flex;
+      justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+  </style>
 </head>
 <body>
-<div id="root"></div>
-<script src="sajt.js"></script>
-<script>document.title = SAJT.nazvanie + ': ' + SAJT.chto;</script>
-<script src="glavnaya.js"></script>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span>Cognitive Momentum AI</span>
+        <span class="badge">Closed Beta</span>
+      </div>
+      <div class="nav-actions">
+        <a href="#early-access" class="btn btn-ghost">Early Access</a>
+        <a href="http://localhost:8766" id="mvp-link" class="btn btn-primary">Launch MVP</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Cognitive Momentum<br />without streak anxiety</h1>
+      <p>
+        Non-clinical productivity &amp; habit protocol. Start with a 7-day baseline sprint,
+        scale to 66 days with clean exit rights, and keep full data privacy.
+      </p>
+      <div class="hero-cta">
+        <a href="#early-access" class="btn btn-primary">Request Cohort Invite</a>
+        <a href="http://localhost:8766" id="mvp-hero-link" class="btn btn-ghost">Test Live MVP (:8766)</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>1. Safety Gate Membrane</h3>
+        <p>Mandatory baseline calibration (PHQ-9 check) before any sprint starts. Immediate crisis routing if distress signals appear.</p>
+      </div>
+      <div class="card">
+        <h3>2. Sprint 7 &rarr; 66 Days</h3>
+        <p>No toxic zero-reset streaks. Miss a day without punishment and use Clean Exit at any checkpoint without guilt.</p>
+      </div>
+      <div class="card">
+        <h3>3. 70/30 Resonance Reactor</h3>
+        <p>70% quiet precision feedback paired with 30% anonymized cohort patterns. Zero unsolicited advice or cross-user noise.</p>
+      </div>
+      <div class="card">
+        <h3>4. Essence Extractor</h3>
+        <p>Compresses daily logs into actionable friction points with zero personal identifiers stored in shared insights.</p>
+      </div>
+      <div class="card">
+        <h3>5. Inward Truth Vector</h3>
+        <p>Strict I-statement reflection protocol. Built for self-observation, never diagnosing or treating others.</p>
+      </div>
+      <div class="card">
+        <h3>6. Cross-AI Transparency</h3>
+        <p>Deterministic rules + auditable AI prompts. You see exact logic behind every focus adjustment.</p>
+      </div>
+    </section>
+
+    <section id="early-access" class="waitlist-box">
+      <h2>Join Cohort #1 (Limited to 25 seats)</h2>
+      <p>We filter early testers by intent to keep cohort signal high. Leave your email and primary focus goal.</p>
+      <form class="form-row" id="waitlist-form">
+        <input type="email" id="email" placeholder="you@domain.com" required />
+        <input type="text" id="intent" placeholder="7-day goal (e.g. deep work 2h/day)" required />
+        <button type="submit" class="btn btn-primary">Request Invite</button>
+      </form>
+      <div id="status-msg">Request logged. Your cohort membrane ticket is queued.</div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Non-Clinical Notice:</strong> Cognitive Momentum AI is a self-organization and productivity tool, not a medical device, psychotherapy, or healthcare service. If you are experiencing acute distress, please contact local emergency or mental health support immediately.
+    </div>
+
+    <footer>
+      <span>&copy; 2026 ClearState Studio — Cognitive Momentum Protocol</span>
+      <span>Privacy-First &bull; Zero-Streak Architecture</span>
+    </footer>
+  </div>
+
+  <script>
+    const host = window.location.hostname || "localhost";
+    const mvpUrl = "http://" + host + ":8766";
+    document.getElementById("mvp-link").href = mvpUrl;
+    document.getElementById("mvp-hero-link").href = mvpUrl;
+
+    document.getElementById("waitlist-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const intent = document.getElementById("intent").value.trim();
+      if (!email || !intent) return;
+      const list = JSON.parse(localStorage.getItem("cm_waitlist") || "[]");
+      list.push({ email: email, intent: intent, ts: new Date().toISOString() });
+      localStorage.setItem("cm_waitlist", JSON.stringify(list));
+      document.getElementById("status-msg").style.display = "block";
+      e.target.reset();
+    });
+  </script>
 </body>
 </html>
