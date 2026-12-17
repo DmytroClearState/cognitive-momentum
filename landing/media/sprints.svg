@@ -1,0 +1,6 @@
+<svg xmlns="http://w3.org" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#0b0f19"/>
+<circle cx="400" cy="300" r="180" fill="none" stroke="#2563eb" stroke-width="2" opacity="0.5"/>
+<circle cx="400" cy="300" r="110" fill="none" stroke="#60a5fa" stroke-width="2" opacity="0.8"/>
+<text x="400" y="308" fill="#e5e7eb" font-family="system-ui,sans-serif" font-size="28" text-anchor="middle">3-MIN MICRO SPRINTS</text>
+</svg>
