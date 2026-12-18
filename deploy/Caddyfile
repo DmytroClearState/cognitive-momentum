@@ -1,0 +1,4 @@
+:80 {
+    reverse_proxy 127.0.0.1:8766
+}
+# На VPS замініть :80 на ваш домен (наприклад, cognitivemomentum.app) для авто-HTTPS

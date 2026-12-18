@@ -1,0 +1,17 @@
+[Unit]
+Description=Cognitive Momentum MVP Service
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/cognitive_momentum
+ExecStart=/usr/bin/python3 /opt/cognitive_momentum/mvp/app.py
+LoadCredential=cm_secrets.json:/etc/consilium/cm_secrets.json
+MemoryMax=150M
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

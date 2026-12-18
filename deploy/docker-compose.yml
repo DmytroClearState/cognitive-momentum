@@ -1,0 +1,11 @@
+services:
+  cm:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8766:8766"
+    volumes:
+      - ../waitlist.db:/app/waitlist.db
+      - ../secrets.json:/app/secrets.json:ro
